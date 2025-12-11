@@ -28,6 +28,7 @@ export default function TodoList() {
   const completedTodos = todos.filter((t) => {
     return t.isCompleted;
   });
+  // ====
 
   const notCompletedTodos = todos.filter((t) => {
     return !t.isCompleted;
