@@ -5,6 +5,9 @@ import React, { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { TodosContext } from "./context/TodosContext";
 
+import {  ToastProvider } from "./context/ToastContext";
+
+
 const theme = createTheme({
   typography: {
     fontFamily: ["Alexandria"],
@@ -39,8 +42,13 @@ const initialTodos = [
 
 function App() {
     const [todos, setTodos] = useState(initialTodos);
+
+
+
+
   return (
     <ThemeProvider theme={theme}>
+      <ToastProvider>
       <div
         className="App"
         style={{
@@ -53,10 +61,12 @@ function App() {
       
         }}
       >
+        
         <TodosContext.Provider value={{ todos, setTodos }}>
         <TodoList />
         </TodosContext.Provider>
       </div>
+      </ToastProvider >
     </ThemeProvider>
   );
 }
